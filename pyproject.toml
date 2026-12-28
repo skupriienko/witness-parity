@@ -8,10 +8,13 @@ version = "0.1.0"
 description = "Differential Python-vs-Safe-Rust bisimulation and Boolean test-oracle sensitivity verifier."
 readme = "README.md"
 authors = [
-    { name = "maintainer contributor", email = "61395455+contributor@users.noreply.github.com" }
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
+]
+maintainers = [
+    { name = "Serhii Kupriienko", email = "61395455+skupriienko@users.noreply.github.com" }
 ]
 license = "Apache-2.0"
-license-files = ["LICENSE"]
+license-files = ["LICENSE", "NOTICE"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
@@ -45,12 +48,15 @@ dev = [
     "hypothesis>=6.100.0",
     "ruff>=0.11.0",
     "mypy>=1.14.0",
+    "bandit>=1.7.0",
+    "build>=1.2.0",
 ]
 
 [project.urls]
-Homepage = "https://github.com/contributor/witness-parity"
-Repository = "https://github.com/contributor/witness-parity"
-Issues = "https://github.com/contributor/witness-parity/issues"
+Homepage = "https://github.com/skupriienko/witness-parity"
+Documentation = "https://skupriienko.github.io/#tab-formal-verify"
+Repository = "https://github.com/skupriienko/witness-parity.git"
+Issues = "https://github.com/skupriienko/witness-parity/issues"
 
 [project.scripts]
 witness-parity = "witness_parity.cli:main"
