@@ -1,0 +1,26 @@
+apiVersion: ofs/v1
+kind: SoftwareFactoryRepo
+metadata:
+  name: witness-parity
+  track: oss
+  license: Apache-2.0
+spec:
+  python_package: witness_parity
+  requires_python: ">=3.10"
+  external_runtime_dependencies: 0
+  rust:
+    manifest: rust/Cargo.toml
+    safety_attribute: "#![forbid(unsafe_code)]"
+    external_crates: 0
+    binary_name: witness-parity-worker
+  entrypoints:
+    cli: witness-parity
+    mcp: witness-parity-mcp
+  verification:
+    tiers:
+      - unit
+      - integration
+      - property
+      - fuzz
+      - fmea
+    max_cyclomatic_complexity: 10
