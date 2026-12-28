@@ -1,26 +1,55 @@
 apiVersion: ofs/v1
-kind: SoftwareFactoryRepo
+kind: SoftwareFactory
 metadata:
   name: witness-parity
-  track: oss
-  license: Apache-2.0
-spec:
-  python_package: witness_parity
-  requires_python: ">=3.10"
-  external_runtime_dependencies: 0
-  rust:
-    manifest: rust/Cargo.toml
-    safety_attribute: "#![forbid(unsafe_code)]"
-    external_crates: 0
-    binary_name: witness-parity-worker
-  entrypoints:
-    cli: witness-parity
-    mcp: witness-parity-mcp
-  verification:
-    tiers:
-      - unit
-      - integration
-      - property
-      - fuzz
-      - fmea
-    max_cyclomatic_complexity: 10
+  mode: single
+  archetype: oss-rust-hybrid
+  description: >-
+    Differential Python-vs-Safe-Rust bisimulation and Boolean test-oracle
+    sensitivity verifier using zero-dependency Python 3.10+ and Pure Safe Rust.
+  private_quarantined: false
+  allow_public_release: true
+  wire_protocol: mcp-stdio/2024-11-05
+  andon_quarantine_on_failure: true
+  evidence_bundle_required: true
+  repos:
+    - witness-parity
+workers:
+  - id: builder
+    role: implementer
+    harness: antigravity
+    write_set:
+      - src/
+      - rust/
+      - pyproject.toml
+      - factory.yaml
+  - id: verifier
+    role: independent_verifier
+    harness: pytest
+    write_set:
+      - tests/
+stages:
+  - id: implement
+    order: 1
+    isolated_context: true
+    max_tokens: 64000
+  - id: verify
+    order: 2
+    isolated_context: true
+    max_tokens: 64000
+runners:
+  - id: local-sandbox
+    type: process
+    worktree_isolation: true
+    network_egress: false
+scorers:
+  - id: det-pytest
+    type: deterministic
+    command: pytest -q -W error tests
+    order: 1
+    required: true
+  - id: det-cargo
+    type: deterministic
+    command: cargo test --manifest-path rust/Cargo.toml
+    order: 2
+    required: true
