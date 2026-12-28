@@ -4,5 +4,7 @@ version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
 description = "Pure Safe Rust worker for witness-parity canonical hashing, structural ddmin, and oracle sensitivity."
+keywords = ["bisimulation", "ddmin", "differential-test", "oracle", "verification"]
+categories = ["development-tools::testing", "development-tools"]
 
 [dependencies]

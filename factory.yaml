@@ -7,6 +7,19 @@ metadata:
   description: >-
     Differential Python-vs-Safe-Rust bisimulation and Boolean test-oracle
     sensitivity verifier using zero-dependency Python 3.10+ and Pure Safe Rust.
+  tags:
+    - deterministic
+    - formal-verification
+    - static-analysis
+    - bisimulation
+    - differential-testing
+    - mutation-testing
+    - ddmin
+    - python
+    - rust
+    - zero-dependency
+    - mcp
+    - model-context-protocol
   private_quarantined: false
   allow_public_release: true
   wire_protocol: mcp-stdio/2024-11-05

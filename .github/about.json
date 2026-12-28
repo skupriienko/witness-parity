@@ -1,0 +1,20 @@
+{
+  "name": "witness-parity",
+  "description": "Differential Python-vs-Safe-Rust bisimulation and Boolean test-oracle sensitivity verifier.",
+  "topics": [
+    "deterministic",
+    "formal-verification",
+    "static-analysis",
+    "bisimulation",
+    "differential-testing",
+    "mutation-testing",
+    "ddmin",
+    "python",
+    "rust",
+    "zero-dependency",
+    "mcp",
+    "model-context-protocol"
+  ],
+  "license": "Apache-2.0",
+  "version": "0.1.0"
+}

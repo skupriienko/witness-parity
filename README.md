@@ -2,6 +2,17 @@
 
 Differential Python-vs-Safe-Rust Bisimulation and Boolean Test-Oracle Sensitivity Verifier.
 
+## About
+
+`witness-parity` is a zero-dependency Python 3.10+ and Pure Safe Rust (`#![forbid(unsafe_code)]`) verification suite for polyglot behavioral equivalence and test-oracle fault sensitivity.
+
+- **Mathematical Invariants**: Lock-step dual-backend bisimulation (`CanonSHA256(py(x)) == CanonSHA256(rs(x))` and `ErrClass` parity) with bounded structural `ddmin` shrinking (`<= 256` steps), and `O(|AST|)` VLSI stuck-at-fault single-flip Boolean oracle sensitivity.
+- **Core Modules**:
+  - `GREEN` (`pyrs_bisim`): 16-class boundary corpus, `SplitMix64` differential fuzzer, bounded structural `ddmin` reducer, and atomic `test_parity_<sha12>.py` regression ratchets.
+  - `BLUE` (`oracle_sense`): Deaf-oracle `BLACK` detector (16 patterns), helper unrolling (`depth <= 4`), MSA gauge scoring, and isolated single-flip predicate verifier.
+  - **Shared Infrastructure**: `canonical`, `contracts` (`@invariant_contract`, `@rule_contract`), `pipeline`, `mcp_server` (Stdio MCP), `rust_bridge`, and `witness-parity-worker` (Pure Safe Rust).
+- **Topics**: `deterministic`, `formal-verification`, `static-analysis`, `bisimulation`, `differential-testing`, `mutation-testing`, `ddmin`, `python`, `rust`, `zero-dependency`, `mcp`, `model-context-protocol`.
+
 Zero-dependency Python 3.10+ and Pure Safe Rust (`#![forbid(unsafe_code)]`, 0 external crates) verification suite combining lock-step `CanonSHA256` + `ErrClass` dual-backend bisimulation and bounded structural `ddmin` shrinking with `O(|AST|)` VLSI stuck-at-fault test-oracle sensitivity proving.
 
 ## Features
